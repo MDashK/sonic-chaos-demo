@@ -1,0 +1,23 @@
+QUADRANT MATH:
+
+The following...
+========================================
+	if (sonic.angle + 0x20 < 0) {
+		if (sonic.angle < 0) {
+			angle_val--;
+		}
+		angle_val += 0x20;
+	}
+	else {
+		if (sonic.angle < 0) {
+			angle_val++;
+		}
+		angle_val += 0x1F;
+	}
+
+	angle_val = angle_val & 0xC0;			// Restrict the modified angle value to the nearest quadrant
+========================================
+which is a direct conversion of the Sonic 1 ASM code, can be modified to the following...
+========================================
+
+========================================

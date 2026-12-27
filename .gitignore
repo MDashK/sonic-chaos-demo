@@ -1,0 +1,14 @@
+# compilado ou gerado pelos testes
+port/win/out/
+port/x360/out/
+port/x360/obj/
+port/x360/Release/
+port/x360/deploy/
+port/x360/elf/
+port/psp/out/
+port/psp/deploy/
+port/psp/elf/
+port/vita/elf/
+port/vita/*.vpk
+port/publicar/
+__pycache__/

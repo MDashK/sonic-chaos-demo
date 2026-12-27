@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!-- Build with x360/build.py, which makes obj\src and drops the objects whose headers have changed. -->
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Release|Xbox 360"><Configuration>Release</Configuration><Platform>Xbox 360</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{5D0C5A0E-3C0B-4E0D-9B1A-7C5A05C36001}</ProjectGuid>
+    <Keyword>Xbox360Proj</Keyword>
+    <RootNamespace>sonicchaos</RootNamespace>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>clang</PlatformToolset>
+    <RxdkClangXdkHeaders>true</RxdkClangXdkHeaders>
+    <RxdkClangCppStd>c++17</RxdkClangCppStd>
+    <RxdkClangDebug>true</RxdkClangDebug>
+    <RxdkClangOpt>-O2</RxdkClangOpt>
+    <CharacterSet>MultiByte</CharacterSet>
+    <DeploymentType>Xenia</DeploymentType>
+    <RxdkClangLibs>$(MSBuildProjectDirectory)\obj\vorbis\vorbis.lib</RxdkClangLibs>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <OutDir>$(MSBuildProjectDirectory)\out\</OutDir>
+    <IntDir>$(MSBuildProjectDirectory)\obj\</IntDir>
+    <ImageXexOutput>$(OutDir)default.xex</ImageXexOutput>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <PreprocessorDefinitions>_XBOX;NDEBUG;$(ExtraDefines);%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <!-- the game's numbers have to come out as on the PC: no fused multiply-add, integers that wrap -->
+      <AdditionalOptions>-gline-tables-only -fwrapv -ffp-contract=off -fno-strict-aliasing -fsigned-char -fno-exceptions -fno-rtti -w -I"$(MSBuildProjectDirectory)\..\src" -I"$(MSBuildProjectDirectory)\..\gen" -I"$(MSBuildProjectDirectory)\src" -I"$(MSBuildProjectDirectory)\vorbis\include" %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link><AdditionalDependencies>xapilib.lib;d3d9.lib;xaudio2.lib;x3daudio.lib;xmcore.lib;xboxkrnl.lib;%(AdditionalDependencies)</AdditionalDependencies></Link>
+    <ImageXex><ImageXexOutput>$(OutDir)default.xex</ImageXexOutput><TitleID>0x53430105</TitleID><Pal50Incompatible>true</Pal50Incompatible></ImageXex>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="obj\src\*.cpp" />
+    <ClCompile Include="src\*.cpp" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

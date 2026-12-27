@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!-- libogg and libvorbis, only what plays: plain C, which the console's headers do not go with. Built by x360/build.py when obj\vorbis\vorbis.lib is not there. -->
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Release|Xbox 360"><Configuration>Release</Configuration><Platform>Xbox 360</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{5D0C5A0E-3C0B-4E0D-9B1A-7C5A05C36002}</ProjectGuid>
+    <Keyword>Xbox360Proj</Keyword>
+    <RootNamespace>vorbis</RootNamespace>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>clang</PlatformToolset>
+    <RxdkClangXdkHeaders>false</RxdkClangXdkHeaders>
+    <RxdkClangCppStd>c++17</RxdkClangCppStd>
+    <RxdkClangDebug>true</RxdkClangDebug>
+    <RxdkClangOpt>-O2</RxdkClangOpt>
+    <CharacterSet>MultiByte</CharacterSet>
+    <DeploymentType>Xenia</DeploymentType>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <OutDir>$(MSBuildProjectDirectory)\obj\vorbis\</OutDir>
+    <IntDir>$(MSBuildProjectDirectory)\obj\vorbis\</IntDir>
+    <OutputFile>$(OutDir)vorbis.lib</OutputFile>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <PreprocessorDefinitions>_XBOX;NDEBUG;alloca=__builtin_alloca;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalOptions>-w -I"$(MSBuildProjectDirectory)\vorbis\include" %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="vorbis\src\*.c" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>
